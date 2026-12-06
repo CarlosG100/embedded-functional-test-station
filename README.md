@@ -22,4 +22,8 @@ The INA219 responded at `0x40`. I changed only the address to `0x41` to see how 
 
 The fixture uses GPIO21 for SDA and GPIO22 for SCL at 100 kHz. VIN+ and VIN− were disconnected during the address test.
 
+![PulseView shows a write to I²C address 0x40 followed by an ACK](evidence/i2c/I2C_04_INA219_ACK_Decoded.png)
+
+The INA219 pulled SDA low during the ninth clock pulse to acknowledge the write address. PulseView marks this as **ACK**.
+
 [View the bench photos and decoded waveforms](EVIDENCE_INDEX.md) · [Bench test procedure](documentation/test-plans/INITIAL_VALIDATION_CHECKLIST.md)
