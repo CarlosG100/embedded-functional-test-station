@@ -1,0 +1,15 @@
+# Local builds and editors
+.vs/
+.vscode/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.elf
+*.bin
+*.hex
+*.o
+
+# Environment files
+.env
+.env.*
