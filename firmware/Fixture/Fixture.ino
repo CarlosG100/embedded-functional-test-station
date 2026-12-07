@@ -9,22 +9,39 @@ void setup() {
 }
 
 void loop() {
-  int x = 0;
+  Wire.beginTransmission(0x40);
+  Wire.write(0x00);
+  Wire.endTransmission(false);
+  Wire.requestFrom(0x40, 2);
+  int x = Wire.available();
+  if(x == 2){
+    uint8_t highByte = Wire.read();
+    uint8_t lowByte = Wire.read();
 
-  Serial.println("Scanning I2C bus");
-  for(int i = 0x08; i <= 0x77; i++){
-    Wire.beginTransmission(i);
-    int j = Wire.endTransmission();
+    uint16_t value = 0;
 
-    if(j == 0){
-      Serial.print("Device Found At: ");
-      Serial.println(i, HEX);
-      x++;
-    }
+    value = highByte << 8;
+    value = value | lowByte;
+
+    uint16_t mask = 1 << 13;
+    uint16_t mask2 = 3 << 11;
+
+    uint16_t result = value & mask;
+    result = result >> 13;
+
+    uint16_t result2 = value & mask2;
+    result2 = result2 >> 11;
+
+
+    Serial.println(highByte, HEX);
+    Serial.println(lowByte, HEX);
+    Serial.println(value, HEX);
+    Serial.println(result, HEX);
+    Serial.println(result2, HEX);
+  }else{
+    Serial.println("Register read failed");
   }
 
-  Serial.print("Total devices found: ");
-  Serial.println(x);
-
   delay(1000);
+
 }

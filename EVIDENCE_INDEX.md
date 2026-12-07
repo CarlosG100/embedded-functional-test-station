@@ -11,6 +11,17 @@
 
 At 115200 baud the nominal bit period is 8.68 microseconds. RX stays low across the start bit and the first four data bits of P. The second cursor marks a decoder boundary, so the trace gives no independent edge-to-edge measurement of a single bit.
 
+## I2C-04 · INA219 configuration read · December 7, 2026
+
+| Capture | Expected | Observed |
+| --- | --- | --- |
+| [Serial Monitor](evidence/i2c/I2C_07_INA219_Register_Read.png) | High byte `0x39`, low byte `0x9F` | Repeated pairs of `39` and `9F` in that order. |
+| [PulseView](evidence/i2c/I2C_07A_INA219_Register_Read_Decoded.png) | Pointer write followed by a repeated START and two-byte read | `0x40` write, `0x00`, repeated START, `0x40` read, `0x39` ACK, `0x9F` NACK, STOP. |
+| [Register reconstruction](evidence/i2c/I2C_07B_INA219_Register_Reconstruction.png) | Reset value `0x399F` | `399F` follows each byte pair. |
+| [Configuration fields](evidence/i2c/I2C_07C_INA219_Configuration_Bitmask.png) | BRNG = 1, PG = 3 | Each `399F` is followed by `1` and `3`. |
+
+**Pass.** The fixture ends the read with a NACK on the last byte. The earlier unused-address test produced a NACK during the address phase.
+
 ## I²C peripheral discovery · December 7, 2026
 
 | Test | Expected | Observed | Result |
@@ -20,7 +31,7 @@ At 115200 baud the nominal bit period is 8.68 microseconds. RX stays low across 
 | I2C-03B · SDA disconnected | Zero devices | [Serial Monitor](evidence/i2c/I2C_06C_Bus_Scan_Missing_Device.png) shows repeated counts of 0. | Pass |
 | I2C-03B · SDA reconnected | Detection resumes | Confirmed at the bench after reconnection. No separate recovery capture was saved. | Pass |
 
-The [scan loop](firmware/Fixture/Fixture.ino) covers `0x08` through `0x77` inclusive. The analyzer image shows two neighboring addresses from that range. A zero count means no probe succeeded. The controlled wiring change identifies which fault was introduced.
+The [scan loop](https://github.com/CarlosG100/embedded-functional-test-station/blob/646c806a2bdd18a4622678ed42d2cb970db815ff/firmware/Fixture/Fixture.ino) covers `0x08` through `0x77` inclusive. The analyzer image shows two neighboring addresses from that range. A zero count means no probe succeeded. The controlled wiring change identifies which fault was introduced.
 
 ## INA219 fixed-address probe · December 6, 2026
 

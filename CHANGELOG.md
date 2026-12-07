@@ -5,6 +5,8 @@
 - Replaced the fixed I²C probe with a scan of 112 addresses. The fixture prints responding addresses in hexadecimal and resets the count for each scan.
 - Verified a NACK at `0x3F` followed by an ACK at `0x40` in PulseView.
 - Confirmed that disconnecting SDA dropped the count from one to zero and reconnecting it restored detection.
+- Replaced the scan loop with a two-byte INA219 configuration read using Arduino Wire. The fixture reports a failed read if the receive buffer holds fewer or more than two bytes.
+- Verified the repeated START and final NACK in PulseView. Repeated reads returned `0x399F` with BRNG = 1 and PG = 3 (I2C-04, pass).
 
 ## 2026-12-06
 
