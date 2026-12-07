@@ -9,15 +9,22 @@ void setup() {
 }
 
 void loop() {
-  Wire.beginTransmission(0x41);
-  int x = Wire.endTransmission();
-  if(x == 0){
-    Serial.println("INA219 DETECTED");
-  }else{
-    Serial.println("INA219 NOT DETECTED");
-    Serial.println(x);
+  int x = 0;
+
+  Serial.println("Scanning I2C bus");
+  for(int i = 0x08; i <= 0x77; i++){
+    Wire.beginTransmission(i);
+    int j = Wire.endTransmission();
+
+    if(j == 0){
+      Serial.print("Device Found At: ");
+      Serial.println(i, HEX);
+      x++;
+    }
   }
 
-  delay(1000);
+  Serial.print("Total devices found: ");
+  Serial.println(x);
 
+  delay(1000);
 }

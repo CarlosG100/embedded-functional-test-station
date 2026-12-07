@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07
+
+- Replaced the fixed I²C probe with a scan of 112 addresses. The fixture prints responding addresses in hexadecimal and resets the count for each scan.
+- Verified a NACK at `0x3F` followed by an ACK at `0x40` in PulseView.
+- Confirmed that disconnecting SDA dropped the count from one to zero and reconnecting it restored detection.
+
 ## 2026-12-06
 
 Documented the first bench configuration and collected the UART and I²C captures.

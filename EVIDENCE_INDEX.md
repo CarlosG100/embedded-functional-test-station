@@ -11,7 +11,18 @@
 
 At 115200 baud the nominal bit period is 8.68 microseconds. RX stays low across the start bit and the first four data bits of P. The second cursor marks a decoder boundary, so the trace gives no independent edge-to-edge measurement of a single bit.
 
-## INA219 address probe
+## I²C peripheral discovery · December 7, 2026
+
+| Test | Expected | Observed | Result |
+| --- | --- | --- | --- |
+| I2C-03 · Normal scan | One device at `0x40` | [Serial Monitor](evidence/i2c/I2C_06_Bus_Scan.png) repeatedly shows hexadecimal `40` and a count of 1. | Pass |
+| I2C-03 · Address sequence | No response at `0x3F`, acknowledgment at `0x40` | [PulseView](evidence/i2c/I2C_06A_Bus_Scan_Decoded.png) shows the two consecutive write probes, first NACK and then ACK. | Pass |
+| I2C-03B · SDA disconnected | Zero devices | [Serial Monitor](evidence/i2c/I2C_06C_Bus_Scan_Missing_Device.png) shows repeated counts of 0. | Pass |
+| I2C-03B · SDA reconnected | Detection resumes | Confirmed at the bench after reconnection. No separate recovery capture was saved. | Pass |
+
+The [scan loop](firmware/Fixture/Fixture.ino) covers `0x08` through `0x77` inclusive. The analyzer image shows two neighboring addresses from that range. A zero count means no probe succeeded. The controlled wiring change identifies which fault was introduced.
+
+## INA219 fixed-address probe · December 6, 2026
 
 Both captures show a START, a seven-bit address, a write bit, the acknowledgment clock and a STOP. The fixture clock was set to 100 kHz.
 
