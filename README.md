@@ -1,6 +1,8 @@
 # Automated Embedded Functional Test Station
 
-I used two ESP32 boards for these bench tests. The unit under test (UUT) responds to serial commands. The fixture reads the INA219 configuration register over I²C.
+I used two ESP32 boards for these bench tests. The unit under test (UUT) runs separate sketches for UART commands, I²C discovery and accelerometer identification. The fixture reads the INA219 and calculates current from the shunt voltage.
+
+These are individual bench tests. The PC-controlled sequence, automated logging and yield reporting are planned. The [firmware inventory](firmware/README.md) maps each sketch to its board and evidence.
 
 ## UART command test
 
@@ -36,12 +38,50 @@ With the INA219 connected, each scan found one device at `0x40`. I disconnected 
 
 ## INA219 configuration register
 
-I used Arduino Wire in the [fixture sketch](firmware/Fixture/Fixture.ino) to select register `0x00` at address `0x40`. A repeated START switches the transaction from a write to a two-byte read.
+I used Arduino Wire in the [configuration sketch](https://github.com/CarlosG100/embedded-functional-test-station/blob/d253c8164aed9b584a2cf5044c6ad9f966584f17/firmware/Fixture/Fixture.ino) to select register `0x00` at address `0x40`. A repeated START switches the transaction from a write to a two-byte read.
 
 ![PulseView shows the register pointer, repeated START, 39 and 9F, then NACK and STOP](evidence/i2c/I2C_07A_INA219_Register_Read_Decoded.png)
 
 The fixture acknowledges `0x39` and sends a NACK after `0x9F` to end the read. I shifted the first byte left eight bits and combined it with the second using bitwise OR. Each read returned `0x399F`, the reset value in the [TI datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf).
 
 Bit 13 (`BRNG = 1`) selects the 32 V bus range. Bits 12–11 (`PG = 3`) select the ±320 mV shunt range. These fields describe the configuration. The INA219 bus input is rated for up to 26 V.
+
+## INA219 bus voltage
+
+I changed the Korad supply from 5.00 V to 2.50 V with no external load. The earlier fixture sketch read register `0x02` at address `0x40`. Shifting `0x272A` right three bits gave 1253 counts. At 4 mV per count, that works out to 5.012 V.
+
+| Supply setting | DMM (bench notes) | INA219 | INA219 minus DMM |
+| --- | --- | --- | --- |
+| 5.00 V | 4.99 V | 5.012 V | +22 mV |
+| 2.50 V | 2.49 V | 2.508 V | +18 mV |
+| 2.50 V | 2.49 V | 2.512 V | +22 mV |
+
+![Serial Monitor shows 627 and 628 counts at the same 2.50 V setting](evidence/i2c/I2C_08B_Bus_Voltage_Multi_Point.png)
+
+The fixture followed the voltage change. At 2.50 V the two readings differed by one count (4 mV). The [meter photo](evidence/i2c/I2C_08A_Bus_Voltage_DMM_Comparison.jpg) shows 5.00 V. I used the 4.99 V reading recorded in my notes for the [comparison](results/I2C_08_Bus_Voltage_Validation.csv). Meter calibration and accuracy were unknown, so this test establishes functional response only.
+
+## INA219 shunt voltage and current
+
+I connected a nominal 1 kΩ load from VIN− to ground with the supply set to 5 V. That gives an expected current of about 5 mA. The [fixture sketch](firmware/Fixture/Fixture.ino) reads register `0x01` as a signed 16-bit value. Each count represents 10 µV across the nominal 0.1 Ω shunt.
+
+The [saved capture](evidence/i2c/I2C_09_INA219_Shunt_Current.png) shows 50 counts, or 0.500 mV. Dividing by 0.1 Ω gives 5.00 mA. My bench notes also record 51 counts (5.10 mA). The [results](results/I2C_09_INA219_Shunt_Current.csv) compare both readings with the nominal load prediction. I did not measure current independently with the DMM.
+
+## Identifying an unexpected I²C device
+
+I expected a [LIS3DH](https://www.st.com/resource/en/datasheet/lis3dh.pdf) at `0x18` with SDO grounded. The [UUT scanner](firmware/UUT/UUT_I2C_Scan/UUT_I2C_Scan.ino) found one device at `0x1E`. I read `WHO_AM_I` at register `0x0F` to find out which device was responding.
+
+![PulseView shows a pointer write to 0x0F and a read of 0x3F from address 0x1E](evidence/i2c/I2C_10B_LIS3DSH_WHO_AM_I_Decoded.png)
+
+The address and reply match the [LIS3DSH datasheet](https://www.st.com/resource/en/datasheet/lis3dsh.pdf), tables 10 and 20. The LIS3DH would return `0x33`. The [identification sketch](firmware/UUT/UUT_LIS3DSH_I2C_Identification/UUT_LIS3DSH_I2C_Identification.ino) compares the byte with `0x3F` and [reported PASS](evidence/i2c/I2C_10A_LIS3DSH_WHO_AM_I.png). I did not inspect the package marking.
+
+## SPI identification and troubleshooting
+
+The accelerometer returned `0x3F` over I²C, but my first powered SPI read returned `0x00`. A second module behaved the same way. Reading `CTRL_REG4` returned the expected `0x07`, which showed that the bus could carry valid data.
+
+I changed the [UUT sketch](firmware/UUT/UUT_LIS3DSH_SPI_Identification/UUT_LIS3DSH_SPI_Identification.ino) to send the command and dummy byte in one 16-bit transfer. The analyzer showed `8F FF` on MOSI and `FF 3F` on MISO. The sketch extracted the low byte and printed **PASS**.
+
+![PulseView shows CS low across 16 clocks and the returned ID 3F](evidence/spi/SPI_04A_WHO_AM_I_16Bit_Transfer_Decoded.png)
+
+[See the troubleshooting steps and compare the two clock patterns](documentation/SPI_TROUBLESHOOTING.md).
 
 [View the bench photos and decoded waveforms](EVIDENCE_INDEX.md) · [Bench test procedure](documentation/test-plans/INITIAL_VALIDATION_CHECKLIST.md)

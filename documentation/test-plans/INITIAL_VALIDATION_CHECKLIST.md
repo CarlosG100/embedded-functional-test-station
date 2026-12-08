@@ -2,6 +2,34 @@
 
 Record the date, board, firmware revision and analyzer settings for each run. Use the [bench wiring](../../hardware/README.md) for channel assignments.
 
+## UUT SPI identification
+
+1. Check the [SPI wiring](../../hardware/README.md). Use the [UUT SPI sketch](../../firmware/UUT/UUT_LIS3DSH_SPI_Identification/UUT_LIS3DSH_SPI_Identification.ino) and open Serial Monitor at 115200 baud.
+2. Decode D4–D7 as CLK, MOSI, MISO and active-low CS, respectively. Set mode 3 and MSB first. Check for an idle-high clock near 100 kHz during the transfer.
+3. Inspect a complete CS assertion. Expect 16 continuous clocks with MOSI `8F FF`. Compare the second MISO byte with `0x3F`. The firmware prints PASS on a match and FAIL otherwise.
+4. Confirm the serial result matches the decoded byte. Save both views. The [verified run](../SPI_TROUBLESHOOTING.md) returned `FF 3F` and PASS. The first byte is outside the ID comparison.
+
+## UUT accelerometer identification
+
+1. Use the UUT I²C connections in the wiring record. Run the [scanner](../../firmware/UUT/UUT_I2C_Scan/UUT_I2C_Scan.ino) at 100 kHz and record the responding address.
+2. For the observed `0x1E` device, run the [identification sketch](../../firmware/UUT/UUT_LIS3DSH_I2C_Identification/UUT_LIS3DSH_I2C_Identification.ino). Check for `3F` and PASS at 115200 baud.
+3. Verify pointer `0x0F`, repeated START, data `0x3F`, controller NACK and STOP in PulseView. A different byte yields FAIL and a missing byte yields ERROR. Only PASS was tested.
+
+## I2C-06 and I2C-07 — Shunt voltage and current
+
+1. Use the loaded fixture wiring and [shunt sketch](../../firmware/Fixture/Fixture.ino). Record the nominal supply and load. Estimate current from 5 V divided by 1 kΩ.
+2. Read both bytes of `0x01` at `0x40`. Interpret the full word as signed with no right shift. Multiply by 10 µV per count, then divide by 0.1 Ω for amperes.
+3. Compare the printed values with the calculation. Keep the [nominal prediction](../../results/I2C_09_INA219_Shunt_Current.csv) separate from instrument readings. No independent current check was performed.
+
+## I2C-05 — Bus voltage comparison
+
+1. Use the [no-load wiring](../../hardware/README.md) and a reader for bus register `0x02`. The original bus sketch was replaced by the shunt reader. Open Serial Monitor at 115200 baud.
+2. Set the supply to 5.00 V, then 2.50 V without changing the sketch. At each setting record the DMM reading from VIN− to common ground and the serial output. Keep adjacent counts as separate observations.
+3. Combine the high and low bytes from register `0x02`. Shift right three bits and multiply by 0.004 V per count. Check the result against the printed voltage.
+4. Verify that the reported voltage follows the change in supply setting. Record INA219 minus DMM in mV and the absolute difference divided by the DMM reading as a percentage. The functional check covers conversion and response. No accuracy limit was applied.
+
+[Recorded observations](../../results/I2C_08_Bus_Voltage_Validation.csv)
+
 ## UART
 
 1. Open the UUT serial port at 115200 baud, 8N1. Select LF as the line ending.
@@ -10,7 +38,7 @@ Record the date, board, firmware revision and analyzer settings for each run. Us
 
 ## I2C-04 — INA219 configuration read
 
-1. Use the [register reader](../../firmware/Fixture/Fixture.ino) with the INA219 at its reset defaults. Open Serial Monitor at 115200 baud.
+1. Use the [configuration reader](https://github.com/CarlosG100/embedded-functional-test-station/blob/d253c8164aed9b584a2cf5044c6ad9f966584f17/firmware/Fixture/Fixture.ino) with the INA219 at its reset defaults. Open Serial Monitor at 115200 baud.
 2. Decode SDA on CH2 and SCL on CH3 at 100 kHz. Verify ACKs after the `0x40` write address, pointer `0x00` and `0x40` read address. Check for a repeated START between the pointer and read address.
 3. Verify `0x39` ACK, `0x9F` NACK and STOP. Compare several serial output groups against `39`, `9F`, `399F`, `1`, `3` in order. Record any mismatch or `Register read failed` message.
 

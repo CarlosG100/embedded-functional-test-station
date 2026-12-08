@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08
+
+- Verified LIS3DSH identification over SPI on the UUT. A continuous 16-bit transfer returned `0x3F`, matching the earlier I²C result.
+- Documented the [SPI investigation](documentation/SPI_TROUBLESHOOTING.md) with register comparisons, serial output and decoded traces.
+
 ## 2026-12-07
 
 - Replaced the fixed I²C probe with a scan of 112 addresses. The fixture prints responding addresses in hexadecimal and resets the count for each scan.
@@ -7,6 +12,11 @@
 - Confirmed that disconnecting SDA dropped the count from one to zero and reconnecting it restored detection.
 - Replaced the scan loop with a two-byte INA219 configuration read using Arduino Wire. The fixture reports a failed read if the receive buffer holds fewer or more than two bytes.
 - Verified the repeated START and final NACK in PulseView. Repeated reads returned `0x399F` with BRNG = 1 and PG = 3 (I2C-04, pass).
+
+- Read INA219 bus voltage register `0x02` and converted bits 15–3 at 4 mV per count. The fixture followed a change from 5.00 V to 2.50 V without a firmware change. Recorded [three observations](results/I2C_08_Bus_Voltage_Validation.csv) across the two settings (I2C-05, functional pass).
+
+- Read signed INA219 shunt voltage and calculated current with a nominal 1 kΩ load. Recorded 5.00 mA in the capture and 5.10 mA in the bench notes.
+- Investigated an unexpected UUT address (`0x1E`). The identification sketch and PulseView both showed `0x3F` at register `0x0F`, consistent with LIS3DSH.
 
 ## 2026-12-06
 

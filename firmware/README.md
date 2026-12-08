@@ -1,0 +1,15 @@
+# Bench firmware
+
+Each sketch runs independently. The UUT and fixture use separate ESP32 boards.
+
+| Board | Sketch | Bench check |
+| --- | --- | --- |
+| UUT | [UART parser](UUT/UUT.ino) | Newline-delimited commands at 115200 baud |
+| UUT | [I²C scanner](UUT/UUT_I2C_Scan/UUT_I2C_Scan.ino) | Probe addresses `0x08` through `0x77` and count responses |
+| UUT | [I²C identification](UUT/UUT_LIS3DSH_I2C_Identification/UUT_LIS3DSH_I2C_Identification.ino) | Read `0x0F` at `0x1E` and compare with `0x3F` |
+| UUT | [SPI identification](UUT/UUT_LIS3DSH_SPI_Identification/UUT_LIS3DSH_SPI_Identification.ino) | Send `0x8FFF` and check the low response byte |
+| Fixture | [INA219 shunt reader](Fixture/Fixture.ino) | Read signed register `0x01` and calculate current |
+
+Earlier fixture revisions cover the address probe (`f88beeb`), scanner (`646c806`) and configuration read (`d253c81`). The [bus voltage results](../results/I2C_08_Bus_Voltage_Validation.csv) and [captures](../EVIDENCE_INDEX.md) document an intermediate sketch that was not saved separately.
+
+[Wiring](../hardware/README.md) · [Validation checklist](../documentation/test-plans/INITIAL_VALIDATION_CHECKLIST.md) · [SPI investigation](../documentation/SPI_TROUBLESHOOTING.md)

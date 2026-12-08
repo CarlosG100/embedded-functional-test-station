@@ -10,7 +10,7 @@ void setup() {
 
 void loop() {
   Wire.beginTransmission(0x40);
-  Wire.write(0x00);
+  Wire.write(0x01);
   Wire.endTransmission(false);
   Wire.requestFrom(0x40, 2);
   int x = Wire.available();
@@ -18,26 +18,34 @@ void loop() {
     uint8_t highByte = Wire.read();
     uint8_t lowByte = Wire.read();
 
-    uint16_t value = 0;
+    int16_t value = 0;
 
     value = highByte << 8;
     value = value | lowByte;
 
-    uint16_t mask = 1 << 13;
-    uint16_t mask2 = 3 << 11;
+    float shuntVolt = value * .00001;
 
-    uint16_t result = value & mask;
-    result = result >> 13;
+    float currentAmp = shuntVolt / 0.1;
 
-    uint16_t result2 = value & mask2;
-    result2 = result2 >> 11;
+    float currentmA = currentAmp * 1000;
 
 
-    Serial.println(highByte, HEX);
-    Serial.println(lowByte, HEX);
-    Serial.println(value, HEX);
-    Serial.println(result, HEX);
-    Serial.println(result2, HEX);
+
+    Serial.print(highByte, HEX);
+    Serial.println(" High Byte");
+    Serial.print(lowByte, HEX);
+    Serial.println(" Low Byte");
+    Serial.print(value, HEX);
+    Serial.println(" 16 Bit");
+    Serial.print(value, DEC);
+    Serial.println(" raw count");
+    Serial.print(shuntVolt,5);
+    Serial.println("V");
+    Serial.print(currentAmp,4);
+    Serial.println("A");
+    Serial.print(currentmA,2);
+    Serial.println("mA");
+    
   }else{
     Serial.println("Register read failed");
   }

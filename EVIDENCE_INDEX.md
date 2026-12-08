@@ -1,5 +1,14 @@
 # Bench captures
 
+## SPI · December 8, 2026
+
+| Register | Arduino Serial Monitor | PulseView |
+| --- | --- | --- |
+| `CTRL_REG4` at `0x20` | [Repeated 7](evidence/spi/SPI_03_Even_Register_Read_Success.png) | [MOSI A0 FF, MISO FF 07](evidence/spi/SPI_03A_Even_Register_Read_Decoded.png). Two clock groups under one CS assertion. |
+| `WHO_AM_I` at `0x0F` | [Repeated 3F and PASS](evidence/spi/SPI_04_WHO_AM_I_16Bit_Transfer_PASS.png) | [MOSI 8F FF, MISO FF 3F](evidence/spi/SPI_04A_WHO_AM_I_16Bit_Transfer_Decoded.png). Sixteen continuous clocks. |
+
+Both saved reads succeeded. The initial `0xFF` and powered `0x00` responses are recorded in the [investigation](documentation/SPI_TROUBLESHOOTING.md) from bench notes only.
+
 ## UART
 
 | Capture | What to look for |
@@ -10,6 +19,32 @@
 | [Start bit of P](evidence/uart/UART_07_Bit_Time_Measurement.png) | The cursors span the decoded start bit. Their rounded labels differ by about 9 microseconds. |
 
 At 115200 baud the nominal bit period is 8.68 microseconds. RX stays low across the start bit and the first four data bits of P. The second cursor marks a decoder boundary, so the trace gives no independent edge-to-edge measurement of a single bit.
+
+## UUT accelerometer identification · December 7, 2026
+
+The scan returned one device at `0x1E` according to the bench notes. No standalone scan image was found.
+
+| Capture | Observation |
+| --- | --- |
+| [Arduino Serial Monitor](evidence/i2c/I2C_10A_LIS3DSH_WHO_AM_I.png) | The standalone UUT sketch repeatedly prints `3F` and `LIS3DSH Identification: PASS`. FAIL and ERROR were not exercised. |
+| [PulseView](evidence/i2c/I2C_10B_LIS3DSH_WHO_AM_I_Decoded.png) | 4 MHz, 10 million samples selected. START → `0x1E` write ACK → `0x0F` ACK → repeated START → `0x1E` read ACK → `0x3F` NACK → STOP. |
+
+The address bytes on the wire are `0x3C` and `0x3D`. The controller ends the single-byte read with a NACK. The electronic ID supports a likely LIS3DSH. Package markings were not checked.
+
+## I2C-06 and I2C-07 · Loaded INA219 · December 7, 2026
+
+The [serial capture](evidence/i2c/I2C_09_INA219_Shunt_Current.png) shows `0x0032`, 50 counts, 0.00050 V and 5.00 mA. The bench notes record `0x0033`, 51 counts, 0.00051 V and 5.10 mA. The [CSV](results/I2C_09_INA219_Shunt_Current.csv) separates both observations from the theoretical estimate. The load photo and DMM current comparison were intentionally skipped.
+
+## I2C-05 · Bus voltage · December 7, 2026
+
+| Evidence | Observation |
+| --- | --- |
+| [Bench setup](evidence/assembly/Assembly_07_INA219_Bus_Voltage_Setup.jpg) | Korad supply, USB-powered fixture and INA219 on the breadboard. |
+| [5.00 V serial output](evidence/i2c/I2C_08_Bus_Voltage_Measurement.png) | `0x272A` gives 1253 counts and 5.012 V. |
+| [DMM photograph](evidence/i2c/I2C_08A_Bus_Voltage_DMM_Comparison.jpg) | The meter displays 5.00 V. The bench notes record 4.99 V. The photograph and serial samples have no shared timestamp. |
+| [2.50 V serial output](evidence/i2c/I2C_08B_Bus_Voltage_Multi_Point.png) | `0x139A` and `0x13A2` give 627 and 628 counts. The 2.49 V DMM reading comes from bench notes. |
+
+[Three observations at two settings](results/I2C_08_Bus_Voltage_Validation.csv). The one-count change corresponds to 4 mV. Its cause remains undetermined.
 
 ## I2C-04 · INA219 configuration read · December 7, 2026
 

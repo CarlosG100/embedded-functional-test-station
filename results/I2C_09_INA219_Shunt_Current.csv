@@ -1,0 +1,4 @@
+experiment_date,test_ids,source,nominal_supply_V,nominal_load_ohm,nominal_shunt_ohm,raw_register,signed_count,shunt_voltage_V,current_mA,difference_from_nominal_mA,difference_from_nominal_pct,dmm_current_check,evidence_filename
+2026-12-07,I2C-06/I2C-07,Approximate theoretical prediction,5.00,1000,0.1,0x0032,50,0.000500,5.00,,,Not applicable,
+2026-12-07,I2C-06/I2C-07,Serial Monitor capture,5.00,1000,0.1,0x0032,50,0.000500,5.00,0.00,0.00,Skipped,I2C_09_INA219_Shunt_Current.png
+2026-12-07,I2C-06/I2C-07,Transcribed bench notes,5.00,1000,0.1,0x0033,51,0.000510,5.10,0.10,2.00,Skipped,
