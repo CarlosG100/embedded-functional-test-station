@@ -8,6 +8,9 @@ Each sketch runs independently. The UUT and fixture use separate ESP32 boards.
 | UUT | [I²C scanner](UUT/UUT_I2C_Scan/UUT_I2C_Scan.ino) | Probe addresses `0x08` through `0x77` and count responses |
 | UUT | [I²C identification](UUT/UUT_LIS3DSH_I2C_Identification/UUT_LIS3DSH_I2C_Identification.ino) | Read `0x0F` at `0x1E` and compare with `0x3F` |
 | UUT | [SPI identification](UUT/UUT_LIS3DSH_SPI_Identification/UUT_LIS3DSH_SPI_Identification.ino) | Send `0x8FFF` and check the low response byte |
+| UUT | [Differential polarity](UUT/UUT_RS485_Electrical_Test.ino/UUT_RS485_Electrical_Test.ino) | Toggle GPIO17 every five seconds with EN high |
+| UUT | [HELLO transmission](UUT/UUT_RS485_Transmit.ino/UUT_RS485_Transmit.ino) | Send seven UART frames and release EN after TX completion |
+| UUT | [PING/PONG](UUT/UUT_RS485_Ping_Pong.ino/UUT_RS485_Ping_Pong.ino) | Ignore CR, recognize LF and wait 10 ms before enabling the reply |
 | Fixture | [INA219 shunt reader](Fixture/Fixture.ino) | Read signed register `0x01` and calculate current |
 
 Earlier fixture revisions cover the address probe (`f88beeb`), scanner (`646c806`) and configuration read (`d253c81`). The [bus voltage results](../results/I2C_08_Bus_Voltage_Validation.csv) and [captures](../EVIDENCE_INDEX.md) document an intermediate sketch that was not saved separately.

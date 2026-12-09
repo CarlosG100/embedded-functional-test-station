@@ -9,6 +9,26 @@
 
 The fixture supplies 3.3 V to the FeatherWing’s 3VO pin and shares ground with the sensor. VIN+ and VIN− were left open for the address probe.
 
+## UUT RS-485 wiring · December 9, 2026
+
+The Keyestudio KS5019 ESP32-WROOM board uses its USB-C serial interface for programming and UART0 debugging. UART2 runs separately on explicitly assigned pins. UART1 is unused. GPIO27 was available for EN without reusing another assigned signal. The SPI and RS-485 tests reuse analyzer channels in separate setups.
+
+| ESP32 UUT | DIYables MAX3485 pad | IC pin checked by continuity | Analyzer |
+| --- | --- | --- | --- |
+| 3.3 V | VCC | — | — |
+| GND | UART-side GND | — | Common GND |
+| GPIO17 TX | RXD | 4, DI | D4 |
+| GPIO16 RX | TXD | 1, RO | D5 |
+| GPIO27 | EN | 2, /RE and 3, DE | D6 |
+
+The pad names follow the module’s perspective. EN low enables reception and disables the driver. EN high enables transmission and disables the receiver. The logic analyzer monitored the 3.3 V side.
+
+For the PC link I connected TX+A to A, TX-B to B and adapter ground to module ground. The RX terminals were unused. The adapter drawing lists Premier Cable PCM-KW-469 with FT232RNL, UM213 and MAX485. I did not probe its internal enable signal. The UUT module uses a separate MAX3485.
+
+Before connection I measured 120 Ω across the module pair and 18 kΩ across the adapter pair. I used the onboard termination without adding a second resistor on this short bench link. Biasing and termination were not qualified for other installations.
+
+[Bench photo](../evidence/assembly/RS485_05_Bench_Test_Setup.jpg) · [Module](https://diyables.io/products/ttl-to-rs485-module-max3485-3.3v-uart-converter) · [Transceiver datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX3483-MAX3491.pdf) · [USB adapter](https://www.premier-cable.store/products/usb-to-rs232-rs485-rs422-ttl-serial-cable)
+
 ## UUT SPI wiring · December 8, 2026
 
 The same accelerometer moved from I²C to SPI. I removed the fixed CS and SDO connections used for I²C.

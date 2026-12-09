@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09
+
+- Checked MAX3485 pin continuity, termination resistance and differential polarity. Recorded measured voltages and calculated termination current separately.
+- Verified HELLO transmission and bidirectional PING/PONG on UART2 at 9600 baud. A 10 ms wait before enabling the driver resolved a corrupted reply on this bench. [Troubleshooting notes](documentation/RS485_TROUBLESHOOTING.md)
+
 ## 2026-12-08
 
 - Verified LIS3DSH identification over SPI on the UUT. A continuous 16-bit transfer returned `0x3F`, matching the earlier I²C result.

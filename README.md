@@ -1,8 +1,20 @@
 # Automated Embedded Functional Test Station
 
-I used two ESP32 boards for these bench tests. The unit under test (UUT) runs separate sketches for UART commands, I²C discovery and accelerometer identification. The fixture reads the INA219 and calculates current from the shunt voltage.
+I used two ESP32 boards for these bench tests. The unit under test (UUT) runs separate sketches for UART commands, I²C discovery, accelerometer identification and half-duplex RS-485. The fixture reads the INA219 and calculates current from the shunt voltage.
 
 These are individual bench tests. The PC-controlled sequence, automated logging and yield reporting are planned. The [firmware inventory](firmware/README.md) maps each sketch to its board and evidence.
+
+## RS-485 request and response
+
+I connected the ESP32 to a PC through a MAX3485 module and a USB-to-RS-485 adapter. I kept USB debugging on UART0 at 115200 baud and used UART2 at 9600 baud, 8N1, for the link. GPIO27 switches the transceiver between receive and transmit.
+
+![ESP32 UUT, MAX3485 module, USB serial adapter and logic analyzer on the bench](evidence/assembly/RS485_05_Bench_Test_Setup.jpg)
+
+With the adapter disconnected, I measured +1.3 V from A to B for logic 1 and −1.3 V for logic 0. That confirmed [polarity reversal](results/RS485_Electrical_Verification.csv) under the bench load.
+
+The PC received `HELLO` and the ESP32 received `PING`. When I combined the two directions, the immediate reply arrived corrupted. Waiting 10 ms before enabling the driver produced a readable `PONG`. PulseView showed EN low during reception and high through the reply.
+
+[See the turnaround investigation and decoded waveform](documentation/RS485_TROUBLESHOOTING.md) · [View both terminals](evidence/rs485/RS485_04A_PING_PONG_Communication.png)
 
 ## UART command test
 

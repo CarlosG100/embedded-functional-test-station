@@ -1,0 +1,10 @@
+date,test,condition,quantity,value,unit,basis,interpretation
+2026-12-09,Resistance,MAX3485 A to B,resistance,120,ohm,DMM bench notes,Consistent with onboard termination
+2026-12-09,Resistance,USB adapter TX+A to TX-B,resistance,18000,ohm,DMM remeasurement,No apparent 120 ohm termination on measured pair
+2026-12-09,Polarity,EN high GPIO17 high adapter disconnected,A minus B,1.3,V,DMM bench notes,Positive polarity observed
+2026-12-09,Polarity,EN high GPIO17 low adapter disconnected,A minus B,-1.3,V,DMM bench notes,Negative polarity observed
+2026-12-09,Termination current,GPIO17 high,A to B current,10.83,mA,Calculated from 1.3 V / 120 ohm,Resistor current only
+2026-12-09,Termination current,GPIO17 low,A to B current,-10.83,mA,Calculated from -1.3 V / 120 ohm,Resistor current only
+2026-12-09,Line voltage,Individual line,A to ground,,V,Skipped,No reading
+2026-12-09,Line voltage,Individual line,B to ground,,V,Skipped,No reading
+2026-12-09,Common mode,Individual line readings unavailable,Common mode voltage,,V,Skipped,No calculation

@@ -1,9 +1,11 @@
 item,quantity_used,role,notes
-ESP32,2,UUT and fixture,Separate USB-powered controllers
+ESP32,2,UUT and fixture,UUT is Keyestudio KS5019 ESP32-WROOM with USB-C
 Adafruit INA219 FeatherWing,1,Fixture voltage and current,Nominal 0.1 ohm onboard shunt
 Resistor,1,External load,Nominal 1 kohm
 Accelerometer module,1,UUT I2C and SPI identification,Purchased as LIS3DH. Electronic ID consistent with LIS3DSH. Marking unchecked.
 Korad KA3005P,1,DC supply,Manual settings
-Digital multimeter,1,Bus voltage comparison and CS state check,Calibration status unknown
-Logic analyzer,1,UART / I2C / SPI capture,PulseView
+Digital multimeter,1,Voltage / resistance / continuity / CS checks,Calibration status unknown
+Lonely Binary USB logic analyzer,1,UART / I2C / SPI / RS-485 logic-side capture,PulseView
+DIYables MAX3485,1,UUT half-duplex RS-485,3.3 V with shared EN and onboard 120 ohm termination
+Premier Cable PCM-KW-469,1,PC four-in-one USB serial adapter,Drawing lists FT232RNL / UM213 / MAX485. RS-485 mode used.
 Breadboards and jumper wires,,Interconnects,Quantity not recorded

@@ -1,5 +1,17 @@
 # Bench captures
 
+## RS-485 · December 9, 2026
+
+| Artifact | What it establishes |
+| --- | --- |
+| [03A · Arduino](evidence/rs485/RS485_03A_HELLO_Transmission.png) | The sender prints `RS485 message sent` on its USB debug port. PC receipt of HELLO is recorded in bench notes. |
+| [03B · HELLO waveform](evidence/rs485/RS485_03B_Direction_Control_Decoded.png) | TX decodes as HELLO plus CR/LF. EN remains high across all seven frames. |
+| [04A · Both terminals](evidence/rs485/RS485_04A_PING_PONG_Communication.png) | The UUT debug window shows PING and the adapter window shows PONG. |
+| [04B · Turnaround](evidence/rs485/RS485_04B_PING_PONG_Direction_Control.png) | RX request, approximately 10 ms idle, TX reply and EN release on the UUT. |
+| [05 · Bench assembly](evidence/assembly/RS485_05_Bench_Test_Setup.jpg) | ESP32, transceiver, USB adapter, logic analyzer and breadboard wiring. |
+
+The [electrical readings](results/RS485_Electrical_Verification.csv) and [early delay trials](documentation/RS485_TROUBLESHOOTING.md) are transcribed from bench notes. Separate meter photos and the corrupted terminal response were not retained in the project.
+
 ## SPI · December 8, 2026
 
 | Register | Arduino Serial Monitor | PulseView |

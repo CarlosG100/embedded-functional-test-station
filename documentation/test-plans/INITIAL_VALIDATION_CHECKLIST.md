@@ -2,6 +2,16 @@
 
 Record the date, board, firmware revision and analyzer settings for each run. Use the [bench wiring](../../hardware/README.md) for channel assignments.
 
+## RS-485 functional checks
+
+Use the [RS-485 wiring record](../../hardware/README.md) and the three independent [UUT sketches](../../firmware/README.md). Save the serial windows and the UUT-side TX, RX and EN trace.
+
+1. **Hardware.** With power disconnected and devices separated, check the module pad mapping and record resistance across each pair. The bench readings were 120 Ω and 18 kΩ.
+2. **Polarity.** Leave the PC adapter disconnected. Run the electrical sketch. With red on A and black on B, verify positive A − B for logic 1 and negative for logic 0. GPIO17 alternates every five seconds with EN high. [Recorded readings](../../results/RS485_Electrical_Verification.csv)
+3. **Transmit.** Connect the adapter for half-duplex communication. Set the PC port to 9600 baud, 8N1, and debug to 115200 baud. Confirm HELLO at the PC and EN high through the last stop bit.
+4. **Receive and reply.** Use the PING/PONG sketch. Send `PING` with LF from the adapter port. Check for PING on debug and PONG on the adapter terminal. Verify EN low during RX, high for the reply and low after TX. Record missing or corrupted characters as a failure.
+5. **Interpretation.** Compare the observed sequence with the [turnaround study](../RS485_TROUBLESHOOTING.md). The configured 10 ms delay is a working setting. No minimum interval or electrical compliance limit was established.
+
 ## UUT SPI identification
 
 1. Check the [SPI wiring](../../hardware/README.md). Use the [UUT SPI sketch](../../firmware/UUT/UUT_LIS3DSH_SPI_Identification/UUT_LIS3DSH_SPI_Identification.ino) and open Serial Monitor at 115200 baud.
