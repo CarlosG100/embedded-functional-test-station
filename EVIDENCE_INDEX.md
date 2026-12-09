@@ -1,5 +1,17 @@
 # Bench captures
 
+## Modbus RTU
+
+| Capture | What it shows |
+| --- | --- |
+| [01A · Initial read](evidence/modbus/MODBUS_01A_Holding_Register_Read.png) | Device 1 returned `registers=[100]` with zero retries. |
+| [01B · Python comparison](evidence/modbus/MODBUS_01B_Automated_Register_Test_PASS.png) | Expected 100, printed `100` and `Test passed`. |
+| [02 · PulseView](evidence/modbus/MODBUS_02_Function03_Request_Response_Decoded.png) | Function 03 request and reply, CRC bytes and EN transitions. |
+| [03A · ID 2](evidence/modbus/MODBUS_03A_Wrong_Device_ID_Timeout.png) | No response after three retries. Python raised `ModbusIOException`. |
+| [04 · Offset 1](evidence/modbus/MODBUS_04_Invalid_Register_Exception.png) | Device 1 returned function 131 and exception 2. |
+
+The terminal captures show successive script revisions. The [saved client](test-executive/modbus_register_read.py) uses ID 1 and offset 0. Only the successful exchange has a waveform. Negative tests were recorded at the terminal only. [Frame analysis](documentation/MODBUS_RTU.md)
+
 ## RS-485 · December 9, 2026
 
 | Artifact | What it establishes |

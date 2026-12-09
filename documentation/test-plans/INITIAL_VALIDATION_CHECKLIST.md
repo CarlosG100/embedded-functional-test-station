@@ -2,6 +2,16 @@
 
 Record the date, board, firmware revision and analyzer settings for each run. Use the [bench wiring](../../hardware/README.md) for channel assignments.
 
+## Modbus RTU functional checks
+
+1. Use the [standalone server and PC client](../MODBUS_RTU.md). Verify the port assignments, 9600 baud and 8E1. Confirm `SERVER IS READY` on the separate debug port.
+2. Request one register at offset 0 on device 1. Expect 100 and `Test passed`. Capture RX, TX and EN. Check both frames and CRCs against the linked record.
+3. Change only the device ID to 2 with no second server present. Expect silence and a timeout after retries. Record the exception separately from any returned data.
+4. Restore device 1 and change only the offset to 1. Expect an actual reply with function `0x83` and exception `0x02`. A timeout fails this case.
+5. Restore device 1, offset 0, quantity 1 and expected value 100. For a new run, repeat the baseline and retain its result separately.
+
+[Recorded outcomes](../../results/MODBUS_RTU_Validation.csv)
+
 ## RS-485 functional checks
 
 Use the [RS-485 wiring record](../../hardware/README.md) and the three independent [UUT sketches](../../firmware/README.md). Save the serial windows and the UUT-side TX, RX and EN trace.

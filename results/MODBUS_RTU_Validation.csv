@@ -1,0 +1,6 @@
+case_id,device_id,function_code,offset,quantity,expected,observed,verdict,assessment,evidence_path_from_repo_root
+MODBUS_01A,1,03,0,1,100,100 with zero retries,PASS,manual review,evidence/modbus/MODBUS_01A_Holding_Register_Read.png
+MODBUS_01B,1,03,0,1,100,100 Test passed,PASS,Python comparison,evidence/modbus/MODBUS_01B_Automated_Register_Test_PASS.png
+MODBUS_02,1,03,0,1,valid frames and EN sequence,CRC matches and EN low-high-low,PASS,trace review,evidence/modbus/MODBUS_02_Function03_Request_Response_Decoded.png
+MODBUS_03A,2,03,0,1,no response,ModbusIOException after three retries,PASS,manual review,evidence/modbus/MODBUS_03A_Wrong_Device_ID_Timeout.png
+MODBUS_04,1,03,1,1,Illegal Data Address,0x83 0x02,PASS,manual review,evidence/modbus/MODBUS_04_Invalid_Register_Exception.png

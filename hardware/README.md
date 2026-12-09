@@ -9,6 +9,10 @@
 
 The fixture supplies 3.3 V to the FeatherWing’s 3VO pin and shares ground with the sensor. VIN+ and VIN− were left open for the address probe.
 
+## Modbus RTU on the same wiring
+
+The ESP32-WROOM, DIYables MAX3485 and Premier Cable USB adapter stayed connected as shown below. UART2 used GPIO16 RX and GPIO17 TX at 9600 baud, 8E1. The ModbusRTU library controlled GPIO27 EN without the text sketch’s 10 ms delay. UART0 debug used COM13 at 115200 baud. The PC client used COM14. Verify port assignments on each PC. [Capture and timing](../documentation/MODBUS_RTU.md)
+
 ## UUT RS-485 wiring · December 9, 2026
 
 The Keyestudio KS5019 ESP32-WROOM board uses its USB-C serial interface for programming and UART0 debugging. UART2 runs separately on explicitly assigned pins. UART1 is unused. GPIO27 was available for EN without reusing another assigned signal. The SPI and RS-485 tests reuse analyzer channels in separate setups.

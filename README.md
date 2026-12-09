@@ -2,7 +2,15 @@
 
 I used two ESP32 boards for these bench tests. The unit under test (UUT) runs separate sketches for UART commands, I²C discovery, accelerometer identification and half-duplex RS-485. The fixture reads the INA219 and calculates current from the shunt voltage.
 
-These are individual bench tests. The PC-controlled sequence, automated logging and yield reporting are planned. The [firmware inventory](firmware/README.md) maps each sketch to its board and evidence.
+The first PC-controlled check reads a fixed value from the UUT over Modbus RTU. A full sequence, automatic logging and yield reporting are still planned. The [firmware inventory](firmware/README.md) maps each sketch to its board and evidence.
+
+## Modbus RTU register check
+
+I set holding register 40001 to 100 on the ESP32. A [Python client](test-executive/modbus_register_read.py) read offset 0 using Function 03 and printed `Test passed` when the value matched. I then changed one request field at a time. Device 2 never replied. Device 1 replied to an undefined offset with Illegal Data Address. That distinction tells me whether to check communication first or review the register map.
+
+![PulseView shows the request on RX, the reply on TX and EN high during the reply](evidence/modbus/MODBUS_02_Function03_Request_Response_Decoded.png)
+
+[Frame analysis and dependencies](documentation/MODBUS_RTU.md) · [Bench results](results/MODBUS_RTU_Validation.csv) · [Test procedure](documentation/test-plans/INITIAL_VALIDATION_CHECKLIST.md)
 
 ## RS-485 request and response
 

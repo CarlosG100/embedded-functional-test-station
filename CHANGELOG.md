@@ -1,5 +1,10 @@
 # Changelog
 
+## Modbus RTU milestone (bench date unrecorded)
+
+- Added a standalone ESP32 server and a Python check for holding register 40001. Confirmed 100 with zero retries on the initial read and verified both frames in PulseView.
+- Tested a silent device address and an invalid register separately. [Test record](documentation/MODBUS_RTU.md)
+
 ## 2026-12-09
 
 - Checked MAX3485 pin continuity, termination resistance and differential polarity. Recorded measured voltages and calculated termination current separately.
