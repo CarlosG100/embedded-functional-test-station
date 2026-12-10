@@ -2,7 +2,24 @@
 
 I used two ESP32 boards for these bench tests. The unit under test (UUT) runs separate sketches for UART commands, I²C discovery, accelerometer identification and half-duplex RS-485. The fixture reads the INA219 and calculates current from the shunt voltage.
 
-The first PC-controlled check reads a fixed value from the UUT over Modbus RTU. A full sequence, automatic logging and yield reporting are still planned. The [firmware inventory](firmware/README.md) maps each sketch to its board and evidence.
+The PC now checks a firmware identifier and a live analog input over Modbus RTU. I set the supply manually. Python evaluates both checks and appends the results to a CSV file. The [firmware inventory](firmware/README.md) maps each sketch to its board and evidence.
+
+## Analog functional test
+
+![ESP32 bench with the divider, RS-485 interface and supply set to 2.50 V](evidence/assembly/ATE_03_Integrated_Analog_Functional_Test_Setup.jpg)
+
+I varied the supply while leaving the software limits fixed. Two equal resistors halve the supply voltage at GPIO35. The [Python client](test-executive/modbus_adc_read.py) requires firmware ID 100 and a measured input from 1.200 through 1.300 V. Both checks must pass.
+
+| Run | Input condition | ADC voltage | Firmware | Overall |
+| --- | --- | ---: | --- | --- |
+| EFTS-001 | Nominal | 1.271 V | PASS | PASS |
+| EFTS-002 | Undervoltage | 1.026 V | PASS | FAIL |
+| EFTS-003 | Overvoltage | 1.542 V | PASS | FAIL |
+| EFTS-004 | Nominal restored | 1.276 V | PASS | PASS |
+
+All four decisions matched expectations. The two deliberate faults failed only the voltage check. I used four simulated serial numbers on one board to exercise logging and recovery. These runs cannot establish production yield.
+
+[Original CSV](results/functional_test_results.csv) · [Test procedure](documentation/test-plans/INITIAL_VALIDATION_CHECKLIST.md) · [Register map](documentation/MODBUS_RTU.md) · [Bench captures](EVIDENCE_INDEX.md)
 
 ## Modbus RTU register check
 

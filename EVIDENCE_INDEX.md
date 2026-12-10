@@ -1,5 +1,22 @@
 # Bench captures
 
+## Analog functional test · December 9, 2026
+
+| Capture | Visible evidence |
+| --- | --- |
+| [ANALOG 01A](evidence/analog/ANALOG_01A_ADC_2_5V_Measurement.png) | 5.00 V supply · visible readings include 2.536 and 2.543 V |
+| [ANALOG 01B](evidence/analog/ANALOG_01B_ADC_1_25V_Measurement.png) | 2.50 V supply · visible readings include 1.274 and 1.280 V |
+| [ANALOG 02](evidence/analog/ANALOG_02_Modbus_ADC_Read.png) | Three-register read · ID 100, 1372 counts, 1278 mV |
+| [ANALOG 03A](evidence/analog/ANALOG_03A_Automated_Voltage_PASS.png) | Nominal · 1.275 V, both checks pass |
+| [ANALOG 03B](evidence/analog/ANALOG_03B_Undervoltage_FAIL.png) | Undervoltage · 1.050 V, voltage fails |
+| [ANALOG 03C](evidence/analog/ANALOG_03C_Overvoltage_FAIL.png) | Overvoltage · 1.528 V, voltage fails |
+| [ANALOG 04A](evidence/analog/ANALOG_04A_Overall_Functional_Test_PASS.png) | Combined PASS · 1.280 V |
+| [ANALOG 04B](evidence/analog/ANALOG_04B_Overall_Functional_Test_FAIL.png) | Combined FAIL · 1.027 V, firmware passes |
+| [ATE 01](evidence/automation/ATE_01_Serial_Number_Traceability.png) | Earlier terminal session · entered IDs, conditions and timestamps |
+| [ATE 03](evidence/assembly/ATE_03_Integrated_Analog_Functional_Test_Setup.jpg) | Integrated setup · supply shows 2.50 V, meter display blank |
+
+The screenshots show development runs. The [final four records](results/functional_test_results.csv) come from a later sequence. The photo documents wiring only. The [procedure](documentation/test-plans/INITIAL_VALIDATION_CHECKLIST.md) separates reported meter readings from calculated values.
+
 ## Modbus RTU
 
 | Capture | What it shows |

@@ -1,5 +1,25 @@
 # Reading one holding register over RS-485
 
+## Live analog test · December 9, 2026
+
+The [integrated server](../firmware/UUT/UUT_Modbus_ADC/UUT_Modbus_ADC/UUT_Modbus_ADC.ino) extends the single-register exercise below. Device 1 uses the same 9600 baud 8E1 link. The [ADC client](../test-executive/modbus_adc_read.py) requests three registers in one Function 03 read starting at offset 0.
+
+| Offset | Reference | Value |
+| ---: | ---: | --- |
+| 0 | 40001 | Fixed firmware identifier 100 |
+| 1 | 40002 | GPIO35 raw counts, 0–4095 |
+| 2 | 40003 | GPIO35 millivolts from `analogReadMilliVolts()` |
+
+The loop services `mb.task()` and refreshes offsets 1 and 2 via `mb.Hreg()` without an intentional delay. Raw counts and millivolts come from separate conversions. Python divides offset 2 by 1000 and uses the unrounded voltage for the limit check. Holding-register write permissions still need review before production use.
+
+### Running the Python test
+
+Use the Python environment listed below with the standard `csv` and `datetime` modules. From the repository root run `cd test-executive` and then `py -3.14 modbus_adc_read.py`. The relative output path depends on this working directory. Enter a simulated serial number and condition. The condition labels the row and does not determine the verdict.
+
+The client appends a row per processed measurement to the [CSV](../results/functional_test_results.csv). It opens with `newline=""` and writes headers when `file.tell()` is zero. Protocol errors print `ERROR` without creating a measurement row. An unexpected exception can bypass serial cleanup. Operator entries are unchecked. Fixture ID, procedure revision and retest tracking remain open.
+
+## Original fixed-register check
+
 The [ESP32 server](../firmware/UUT/UUT_Modbus_RTU_Server/UUT_Modbus_RTU_Server.ino) initializes offset 0 to 100 and services requests with `mb.task()`. The [Python client](../test-executive/modbus_register_read.py) checks a known constant. This verifies the communication path and comparison logic. It provides no evidence of analog accuracy.
 
 ## Reproduce the check

@@ -12,6 +12,8 @@ Each sketch runs independently. The UUT and fixture use separate ESP32 boards.
 | UUT | [HELLO transmission](UUT/UUT_RS485_Transmit.ino/UUT_RS485_Transmit.ino) | Send seven UART frames and release EN after TX completion |
 | UUT | [PING/PONG](UUT/UUT_RS485_Ping_Pong.ino/UUT_RS485_Ping_Pong.ino) | Ignore CR, recognize LF and wait 10 ms before enabling the reply |
 | UUT | [Modbus RTU server](UUT/UUT_Modbus_RTU_Server/UUT_Modbus_RTU_Server.ino) | Serve 100 at offset 0 on device 1. [Function 03 check](../documentation/MODBUS_RTU.md) |
+| UUT | [Standalone ADC](UUT/UUT_ADC_Voltage_Read/UUT_ADC_Voltage_Read.ino) | Print GPIO35 counts, mV and V once per second at 115200 baud |
+| UUT | [Modbus ADC](UUT/UUT_Modbus_ADC/UUT_Modbus_ADC/UUT_Modbus_ADC.ino) | Serve firmware ID, counts and millivolts to the [Python test](../test-executive/modbus_adc_read.py) |
 | Fixture | [INA219 shunt reader](Fixture/Fixture.ino) | Read signed register `0x01` and calculate current |
 
 Earlier fixture revisions cover the address probe (`f88beeb`), scanner (`646c806`) and configuration read (`d253c81`). The [bus voltage results](../results/I2C_08_Bus_Voltage_Validation.csv) and [captures](../EVIDENCE_INDEX.md) document an intermediate sketch that was not saved separately.

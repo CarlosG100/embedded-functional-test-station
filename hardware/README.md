@@ -1,5 +1,11 @@
 # Bench wiring
 
+## Analog input · December 9, 2026
+
+The Korad positive terminal feeds R1 (10 kΩ). GPIO35 (ADC1_CH7) connects to the R1/R2 junction. R2 (10 kΩ) returns to Korad negative, shared with ESP32 ground. The divider drives the input-only pin externally and leaves UART2 and EN available. The RS-485 connections below are unchanged.
+
+The nominal ratio is R2 / (R1 + R2) = 0.5. At 5.00 V, the ideal current is 0.25 mA through 20 kΩ and the midpoint is 2.50 V. At 2.50 V the ideal midpoint is 1.25 V. This passive scaling circuit has no dedicated input protection. [Setup photo](../evidence/assembly/ATE_03_Integrated_Analog_Functional_Test_Setup.jpg)
+
 | Board | Signal | ESP32 pin | Analyzer |
 | --- | --- | --- | --- |
 | UUT | UART RX | GPIO3 | CH0 |

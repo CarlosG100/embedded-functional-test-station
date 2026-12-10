@@ -2,6 +2,22 @@
 
 Record the date, board, firmware revision and analyzer settings for each run. Use the [bench wiring](../../hardware/README.md) for channel assignments.
 
+## Analog input and automated acceptance
+
+1. Verify the [divider and common ground](../../hardware/README.md) before applying the stimulus. Use the standalone GPIO35 sketch at 12 bits and `ADC_11db`. Read counts and millivolts separately.
+2. Compare the midpoint with the expected half-supply voltage. The bench notes report the following individual observations. The [captures](../../EVIDENCE_INDEX.md) show other samples.
+
+| Supply | Ideal | DMM | Counts | ADC | Difference from ideal |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 5.00 V | 2.500 V | 2.500 V | 2903–2906 | 2.539 V | +39 mV (+1.56%) |
+| 2.50 V | 1.250 V | Skipped | 1370 | 1.275 V | +25 mV (+2.00%) |
+
+Only the first point has a reported meter comparison. These observations establish functional response. Accuracy, linearity and uncertainty remain unqualified.
+
+3. Load the integrated sketch and use the [three-register client](../MODBUS_RTU.md). Require ID 100 and 1.200 ≤ voltage ≤ 1.300 V. These limits apply to the nominal 1.25 V test only. They are demonstration limits.
+4. Manually set the supply to 2.50, 2.00, 3.00 and 2.50 V in order. Run the client once at each setting with a distinct test ID. Keep limits fixed. Expect firmware to pass throughout and overall results PASS, FAIL, FAIL, PASS. A missing reply is a communication error, never a measured voltage failure.
+5. Check the [log](../../results/functional_test_results.csv) for a single header and one appended row per successful read. The first two saved timestamps use month/day/year and minutes. The last two use year-month-day and seconds. Preserve the original precision.
+
 ## Modbus RTU functional checks
 
 1. Use the [standalone server and PC client](../MODBUS_RTU.md). Verify the port assignments, 9600 baud and 8E1. Confirm `SERVER IS READY` on the separate debug port.

@@ -8,4 +8,5 @@ Digital multimeter,1,Voltage / resistance / continuity / CS checks,Calibration s
 Lonely Binary USB logic analyzer,1,UART / I2C / SPI / RS-485 logic-side capture,PulseView
 DIYables MAX3485,1,UUT half-duplex RS-485,3.3 V with shared EN and onboard 120 ohm termination
 Premier Cable PCM-KW-469,1,PC four-in-one USB serial adapter,Drawing lists FT232RNL / UM213 / MAX485. RS-485 mode used.
+Resistor,2,GPIO35 voltage divider,Nominal 10 kohm each in series
 Breadboards and jumper wires,,Interconnects,Quantity not recorded
