@@ -1,0 +1,7 @@
+source,condition,dmm_ohm,dmm_V,raw_adc,adc_mV,calculated_ohm,celsius,fahrenheit,kelvin
+bench notes,room,10800,,,,,,,
+bench notes,hand warmed,7200,,,,,,,
+bench notes,return toward room temperature approximate,,1.5,,,,,,
+06A,room,,,1930,1764,11484.38,22.17,71.96,295.41
+06B,hand warmed,,,1622,1478,8111.97,30.58,86.81,303.70
+06E,reconnected,,,1949,1741,11167.42,21.31,71.91,294.49

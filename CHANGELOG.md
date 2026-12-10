@@ -5,6 +5,9 @@
 - Read GPIO35 through a 10 kΩ / 10 kΩ divider and compared the first point with a multimeter. Added a separate Modbus sketch for live ADC data.
 - Added Python firmware and voltage checks, combined verdicts and timestamped CSV records. [Four runs](results/functional_test_results.csv) cover nominal input, two injected faults and recovery.
 
+- Measured [five DAC outputs](documentation/DAC_VOLTAGE_OUTPUT.md) and recorded deviations from the nominal model.
+- Checked the NTC response to warming, open, short and reconnection. [Investigated a missed short](documentation/THERMISTOR_TROUBLESHOOTING.md) and verified the revised short diagnostic.
+
 ## Modbus RTU milestone (bench date unrecorded)
 
 - Added a standalone ESP32 server and a Python check for holding register 40001. Confirmed 100 with zero retries on the initial read and verified both frames in PulseView.

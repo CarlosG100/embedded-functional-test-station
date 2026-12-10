@@ -1,0 +1,5 @@
+case,expected,observed,raw_adc,adc_mV,verdict,source
+original short,SHORT CIRCUIT,NORMAL,0,142,FAIL,bench notes only
+open,OPEN CIRCUIT,OPEN CIRCUIT,,,PASS,06C original short rule
+revised short,SHORT CIRCUIT,SHORT CIRCUIT,,,PASS,06D revised short rule
+recovery,normal readings,normal readings,1949,1741,PASS,06E original short rule

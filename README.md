@@ -21,6 +21,14 @@ All four decisions matched expectations. The two deliberate faults failed only t
 
 [Original CSV](results/functional_test_results.csv) · [Test procedure](documentation/test-plans/INITIAL_VALIDATION_CHECKLIST.md) · [Register map](documentation/MODBUS_RTU.md) · [Bench captures](EVIDENCE_INDEX.md)
 
+## Analog output and sensor faults
+
+I checked five [DAC output levels](documentation/DAC_VOLTAGE_OUTPUT.md) with a multimeter. Output rose from 63.1 mV to 3.140 V across the five codes. The endpoint differences illustrate why an 8-bit code alone cannot establish voltage accuracy.
+
+In a separate [thermistor test](documentation/THERMISTOR_INPUT_AND_DIAGNOSTICS.md), a grounded input initially produced a temperature estimate of 134.85 °C. I added a raw ADC boundary check and repeated the fault. The firmware then reported a short and skipped temperature conversion. [Troubleshooting and retest evidence](documentation/THERMISTOR_TROUBLESHOOTING.md)
+
+Both checks use standalone sketches and are independent of the Python sequence.
+
 ## Modbus RTU register check
 
 I set holding register 40001 to 100 on the ESP32. A [Python client](test-executive/modbus_register_read.py) read offset 0 using Function 03 and printed `Test passed` when the value matched. I then changed one request field at a time. Device 2 never replied. Device 1 replied to an undefined offset with Illegal Data Address. That distinction tells me whether to check communication first or review the register map.

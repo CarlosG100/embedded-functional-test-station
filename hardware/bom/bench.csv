@@ -9,4 +9,6 @@ Lonely Binary USB logic analyzer,1,UART / I2C / SPI / RS-485 logic-side capture,
 DIYables MAX3485,1,UUT half-duplex RS-485,3.3 V with shared EN and onboard 120 ohm termination
 Premier Cable PCM-KW-469,1,PC four-in-one USB serial adapter,Drawing lists FT232RNL / UM213 / MAX485. RS-485 mode used.
 Resistor,2,GPIO35 voltage divider,Nominal 10 kohm each in series
+Resistor,1,GPIO34 upper divider leg,Nominal 10 kohm for separate NTC test
+NTC probe,1,GPIO34 lower divider leg,Nominal 10 kohm at 25 C and beta 3435 K
 Breadboards and jumper wires,,Interconnects,Quantity not recorded

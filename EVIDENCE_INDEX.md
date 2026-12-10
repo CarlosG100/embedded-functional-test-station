@@ -1,5 +1,21 @@
 # Bench captures
 
+## DAC and NTC checks · December 9, 2026
+
+| Capture | Observation |
+| --- | --- |
+| [ANALOG_05A_DAC_Midscale_Output](evidence/analog/ANALOG_05A_DAC_Midscale_Output.png) | Initial code 128 |
+| [ANALOG_05B_DAC_DMM_Measurement](evidence/analog/ANALOG_05B_DAC_DMM_Measurement.jpg) | Meter reads 1.608 V, code outside frame |
+| [ANALOG_05C_DAC_Five_Point_Test](evidence/analog/ANALOG_05C_DAC_Five_Point_Test.png) | Five nominal voltages |
+| [ANALOG_05C_DAC_Five_Point_Test_Simple](evidence/analog/ANALOG_05C_DAC_Five_Point_Test_Simple.jpg) | Five meter readings including 63.1 mV at zero |
+| [ANALOG_06A_Thermistor_Room_Temperature](evidence/analog/ANALOG_06A_Thermistor_Room_Temperature.png) | Room, 22.17 °C |
+| [ANALOG_06B_Thermistor_Warmed_Response](evidence/analog/ANALOG_06B_Thermistor_Warmed_Response.png) | Hand warmed, 30.58 °C |
+| [ANALOG_06C_Thermistor_Open_Circuit](evidence/analog/ANALOG_06C_Thermistor_Open_Circuit.png) | Open detected, earlier short rule |
+| [ANALOG_06D_Thermistor_Short_Circuit](evidence/analog/ANALOG_06D_Thermistor_Short_Circuit.png) | Revised short rule detects short |
+| [ANALOG_06E_Thermistor_Recovery](evidence/analog/ANALOG_06E_Thermistor_Recovery.png) | Readings resumed, earlier short rule |
+
+The initial missed short is recorded in the [case study](documentation/THERMISTOR_TROUBLESHOOTING.md) from bench notes. No separate failure capture was found.
+
 ## Analog functional test · December 9, 2026
 
 | Capture | Visible evidence |

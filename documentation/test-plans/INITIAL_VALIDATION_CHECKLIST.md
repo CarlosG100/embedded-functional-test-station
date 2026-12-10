@@ -18,6 +18,13 @@ Only the first point has a reported meter comparison. These observations establi
 4. Manually set the supply to 2.50, 2.00, 3.00 and 2.50 V in order. Run the client once at each setting with a distinct test ID. Keep limits fixed. Expect firmware to pass throughout and overall results PASS, FAIL, FAIL, PASS. A missing reply is a communication error, never a measured voltage failure.
 5. Check the [log](../../results/functional_test_results.csv) for a single header and one appended row per successful read. The first two saved timestamps use month/day/year and minutes. The last two use year-month-day and seconds. Preserve the original precision.
 
+## Standalone DAC and NTC checks
+
+1. Run the [GPIO25 sweep](../DAC_VOLTAGE_OUTPUT.md) at 115200 baud. Record the meter units and voltage for each 15-second step. Check for increasing values at 0, 64, 128, 192 and 255. Compare with the unrounded nominal model. Keep standalone midpoint observations separate.
+2. Measure the isolated probe resistance at room temperature and after warming. Use the [GPIO34 divider](../THERMISTOR_INPUT_AND_DIAGNOSTICS.md) and record the three-second reports. Expect resistance and voltage to decrease as temperature rises.
+3. With the fixed upper resistor retained, check the open lower leg and a grounded midpoint separately. Require the corresponding fault label and suppression of temperature and resistance output. Reconnect the probe and verify normal values resume.
+4. Record the sketch revision for each test. Review the [short-circuit correction](../THERMISTOR_TROUBLESHOOTING.md) before interpreting regression coverage. These are functional checks only.
+
 ## Modbus RTU functional checks
 
 1. Use the [standalone server and PC client](../MODBUS_RTU.md). Verify the port assignments, 9600 baud and 8E1. Confirm `SERVER IS READY` on the separate debug port.

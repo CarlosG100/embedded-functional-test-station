@@ -1,5 +1,14 @@
 # Bench wiring
 
+## Standalone DAC and NTC setups · December 9, 2026
+
+| Test | ESP32-WROOM-32D connection | Independent check |
+| --- | --- | --- |
+| [DAC1](../documentation/DAC_VOLTAGE_OUTPUT.md) | USB-powered UUT, GPIO25 output | Meter voltage relative to ESP32 ground |
+| [NTC divider](../documentation/THERMISTOR_INPUT_AND_DIAGNOSTICS.md) | 3.3 V through a fixed 10 kΩ resistor to GPIO34, then through the probe to ground | Probe resistance measured separately at room temperature and after warming |
+
+The GPIO34 sensor setup is separate from the GPIO35 supply divider. No DAC loopback was used.
+
 ## Analog input · December 9, 2026
 
 The Korad positive terminal feeds R1 (10 kΩ). GPIO35 (ADC1_CH7) connects to the R1/R2 junction. R2 (10 kΩ) returns to Korad negative, shared with ESP32 ground. The divider drives the input-only pin externally and leaves UART2 and EN available. The RS-485 connections below are unchanged.

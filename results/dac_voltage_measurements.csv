@@ -1,0 +1,8 @@
+run,code,hex,nominal_V,dmm_V,delta_mV,source
+initial,128,0x80,1.656,1.624,-32.5,bench notes only
+photo,,,,1.608,,05B code not visible
+sweep,0,0x00,0.000,0.0631,63.1,05C composite
+sweep,64,0x40,0.828,0.835,6.8,05C composite
+sweep,128,0x80,1.656,1.607,-49.5,05C composite
+sweep,192,0xC0,2.485,2.390,-94.7,05C composite
+sweep,255,0xFF,3.300,3.140,-160.0,05C composite
