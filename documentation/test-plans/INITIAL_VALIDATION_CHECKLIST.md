@@ -1,5 +1,13 @@
 # Bench test procedure
 
+## December 10 checks
+
+| Check | Acceptance criterion | Outcome |
+| --- | --- | --- |
+| [Relay](../RELAY_FEEDBACK.md) | Verify COM changes continuity between NC and NO. Sample NO after each command. Require LOW on ON and HIGH on OFF. | Initial ON failure. Both states passed after COM repair. |
+| [Analysis](../MANUFACTURING_ANALYSIS.md) | Reconcile the four CSV rows with verdicts and cumulative counts. | 2 pass, 2 fail. Low/high/firmware counts 1/1/0. Cumulative 50/100/100%. |
+| [BACnet](../BACNET_MSTP.md) | Discover the controller, read UI1 units, compare open and fixed resistance, then check for decreasing NTC resistance on warming. | Functional response observed. No accuracy tolerance assigned. |
+
 Record the date, board, firmware revision and analyzer settings for each run. Use the [bench wiring](../../hardware/README.md) for channel assignments.
 
 ## Analog input and automated acceptance

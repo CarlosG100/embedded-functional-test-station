@@ -1,5 +1,15 @@
 # Bench captures
 
+## Relay, test analysis and BACnet — December 10, 2026
+
+| Record | What the capture shows |
+| --- | --- |
+| [GPIO control](evidence/relay/RELAY_01A_GPIO_Control.png) | Alternating ON/OFF commands before contact feedback was added. |
+| [Feedback](evidence/relay/RELAY_02A_Automated_Contact_Feedback.png) · [Mismatch](evidence/relay/RELAY_02B_Control_Fault_Injection.png) · [Recovery](evidence/relay/RELAY_02C_Fault_Recovery.png) | ON failed while OFF passed. Both passed after the COM repair. The fault was incidental despite the capture name. Meter checks were recorded by hand. |
+| [Failure Pareto](results/failure_pareto.png) · [Analysis script](test-executive/analyze_test_results.py) | Four simulated IDs, two passes and one failure on each side of the voltage window. |
+| [Discovery](evidence/bacnet/BACNET_02_MSTP_Device_Discovery.png) · [UI1](evidence/bacnet/BACNET_03_Analog_Input_Property_Read.png) | Device 364001, 177 objects and 55,000 Ω with the input open. |
+| [Fixed resistor](evidence/bacnet/BACNET_04A_UI1_10K_Resistance_Test.png) · [Warmed probe](evidence/bacnet/BACNET_04C_UI1_Thermistor_Warmed.png) | 9,947.835 Ω and 7,597.298 Ω. The room reading comes from notes. No separate setup or room capture is indexed. |
+
 ## DAC and NTC checks · December 9, 2026
 
 | Capture | Observation |

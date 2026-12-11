@@ -1,0 +1,5 @@
+device_instance,object,condition,resistance_ohm,source
+364001,AI1,open,55000,BACNET_03
+364001,AI1,nominal_10k,9947.835,BACNET_04A
+364001,AI1,ntc_room,10991,approximate bench note
+364001,AI1,ntc_warmed,7597.298,BACNET_04C

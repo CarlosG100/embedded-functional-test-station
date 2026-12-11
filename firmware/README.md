@@ -1,5 +1,7 @@
 # Bench firmware
 
+[UUT relay output and feedback](UUT/UUT_Relay_Output/UUT_Relay_Output.ino) drives GPIO32 and samples GPIO33 after 100 ms. The [contact test](../documentation/RELAY_FEEDBACK.md) covers both command states in one sketch. The earlier output-only capture shows a development step.
+
 Each sketch runs independently. The UUT and fixture use separate ESP32 boards.
 
 | Board | Sketch | Bench check |

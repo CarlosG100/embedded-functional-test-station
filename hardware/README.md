@@ -1,5 +1,10 @@
 # Bench wiring
 
+## Relay and controller benches
+
+- [KS0058 contact check](../documentation/RELAY_FEEDBACK.md) — external 5 V module supply, GPIO32 to IN1 through 1 kΩ, COM to ESP32 ground and NO to GPIO33 with pull-up. NC was unused during feedback testing.
+- [ECB-VAV input check](../documentation/BACNET_MSTP.md) — separate 24 V DC controller bench. The PC adapter connected directly to NET+ and NET−. A fixed resistor and then an NTC probe supplied the UI1 stimulus.
+
 ## Standalone DAC and NTC setups · December 9, 2026
 
 | Test | ESP32-WROOM-32D connection | Independent check |

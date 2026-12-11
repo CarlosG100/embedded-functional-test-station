@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10
+
+- Checked relay contact feedback on GPIO33 against GPIO32 commands. Corrected a poor COM connection and verified both states.
+- Analyzed four simulated unit records in Python. Generated a Pareto chart from one low and one high voltage failure.
+- Discovered an ECB-VAV over BACnet MS/TP and read UI1 with an open input, a fixed resistor and a thermistor.
+
 ## 2026-12-09
 
 - Read GPIO35 through a 10 kΩ / 10 kΩ divider and compared the first point with a multimeter. Added a separate Modbus sketch for live ADC data.

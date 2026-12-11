@@ -12,3 +12,8 @@ Resistor,2,GPIO35 voltage divider,Nominal 10 kohm each in series
 Resistor,1,GPIO34 upper divider leg,Nominal 10 kohm for separate NTC test
 NTC probe,1,GPIO34 lower divider leg,Nominal 10 kohm at 25 C and beta 3435 K
 Breadboards and jumper wires,,Interconnects,Quantity not recorded
+Keyestudio KS0058,1,5 V relay module,One of four channels tested without a load
+Resistor,1,Relay IN1 series path,Nominal 1 kohm
+Distech Controls ECB-VAV,1,Separate BACnet MS/TP controller,UI1 resistance only
+Resistor,1,UI1 fixed stimulus,Nominal 10 kohm
+NTC probe,1,UI1 variable stimulus,Room and warmed readings on separate bench

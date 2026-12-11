@@ -4,6 +4,17 @@ I used two ESP32 boards for these bench tests. The unit under test (UUT) runs se
 
 The PC now checks a firmware identifier and a live analog input over Modbus RTU. I set the supply manually. Python evaluates both checks and appends the results to a CSV file. The [firmware inventory](firmware/README.md) maps each sketch to its board and evidence.
 
+## How the tests fit together
+
+| Test path | What I verified |
+| --- | --- |
+| PC → USB/RS-485 → ESP32 UUT | Python reads Modbus registers, checks firmware and input voltage, then logs the result by serial number. |
+| CSV → [Python analysis](documentation/MANUFACTURING_ANALYSIS.md) | Two nominal runs passed. The two deliberate voltage faults account for one failure each. |
+| ESP32 → relay → ESP32 | A [contact feedback check](documentation/RELAY_FEEDBACK.md) caught a poor COM connection even though the relay clicked. Both states passed after repair. |
+| YABE → RS-485 → [ECB-VAV](documentation/BACNET_MSTP.md) | I read UI1 over BACnet MS/TP and watched resistance drop from about 10.99 kΩ to 7.60 kΩ as I warmed an NTC probe. |
+
+The relay sketch runs independently. The BACnet check uses a separate controller.
+
 ## Analog functional test
 
 ![ESP32 bench with the divider, RS-485 interface and supply set to 2.50 V](evidence/assembly/ATE_03_Integrated_Analog_Functional_Test_Setup.jpg)
@@ -18,6 +29,8 @@ I varied the supply while leaving the software limits fixed. Two equal resistors
 | EFTS-004 | Nominal restored | 1.276 V | PASS | PASS |
 
 All four decisions matched expectations. The two deliberate faults failed only the voltage check. I used four simulated serial numbers on one board to exercise logging and recovery. These runs cannot establish production yield.
+
+![Failure Pareto with one undervoltage, one overvoltage and zero firmware failures](results/failure_pareto.png)
 
 [Original CSV](results/functional_test_results.csv) · [Test procedure](documentation/test-plans/INITIAL_VALIDATION_CHECKLIST.md) · [Register map](documentation/MODBUS_RTU.md) · [Bench captures](EVIDENCE_INDEX.md)
 
